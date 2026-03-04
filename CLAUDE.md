@@ -9,6 +9,7 @@
 ## Rules
 - **Always use shadcn components from `@/components/ui/`** — never build custom UI primitives
 - **Never modify `.env` or `.env.local`** files
+- **Never create `tailwind.config.ts`** — Tailwind v4 is configured via CSS (`globals.css`), no config file needed
 - Read the relevant spec in `/specs/` before making changes
 - Use `@/utils/supabase/client.ts` for client components, `server.ts` for server components/routes
 
