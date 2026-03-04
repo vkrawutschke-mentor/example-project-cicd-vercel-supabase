@@ -8,6 +8,8 @@ This is a reference project for the **AI SE Bootcamp** deployment exercise. Part
 
 ![App screenshot](public/screenshot.png)
 
+![Vercel dashboard](public/screenshot-vercel.png)
+
 ---
 
 ## Stack
