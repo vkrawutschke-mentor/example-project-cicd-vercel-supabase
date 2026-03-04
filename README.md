@@ -6,8 +6,6 @@ This is a reference project for the **AI SE Bootcamp** deployment exercise. Part
 
 **Live demo**: [example-project-cicd-vercel-supabas.vercel.app](https://example-project-cicd-vercel-supabas.vercel.app/) &nbsp;|&nbsp; **Repo**: [github.com/vkrawutschke-mentor/example-project-cicd-vercel-supabase](https://github.com/vkrawutschke-mentor/example-project-cicd-vercel-supabase)
 
-![App screenshot](public/screenshot.png)
-
 ![Vercel dashboard](public/screenshot-vercel.png)
 
 ---
