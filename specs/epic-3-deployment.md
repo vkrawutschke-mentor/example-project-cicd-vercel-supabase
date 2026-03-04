@@ -8,7 +8,7 @@ Make the project deployment-ready for bootcamp participants: env var documentati
 ### `.env.example`
 ```
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
 ```
 
 ### `.gitignore` must include
@@ -52,7 +52,7 @@ jobs:
       - run: npm run build
     env:
       NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
-      NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: placeholder
 ```
 
 ## README Sections

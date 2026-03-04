@@ -76,7 +76,7 @@ export function AddPromptDialog({ onAdd }: AddPromptDialogProps) {
         <DialogHeader>
           <DialogTitle>Add a new prompt</DialogTitle>
         </DialogHeader>
-        <form onSubmit={handleSubmit} className="space-y-4 mt-2">
+        <form onSubmit={handleSubmit} noValidate className="space-y-4 mt-2">
           <div className="space-y-2">
             <Label htmlFor="title">Title</Label>
             <Input
@@ -84,7 +84,6 @@ export function AddPromptDialog({ onAdd }: AddPromptDialogProps) {
               placeholder="e.g. Code review assistant"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              required
             />
           </div>
           <div className="space-y-2">
@@ -96,7 +95,6 @@ export function AddPromptDialog({ onAdd }: AddPromptDialogProps) {
               onChange={(e) => setContent(e.target.value)}
               rows={8}
               className="max-h-60 overflow-y-auto resize-none"
-              required
             />
           </div>
           <div className="space-y-2">

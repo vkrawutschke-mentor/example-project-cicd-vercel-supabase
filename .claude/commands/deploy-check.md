@@ -17,7 +17,7 @@ Verify the project is ready to deploy to Vercel. Run all checks and report pass/
 ### 3. CI Workflow
 - [ ] `.github/workflows/ci.yml` exists
 - [ ] It runs `npm run lint` and `npm run build`
-- [ ] It injects dummy `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` env vars
+- [ ] It injects dummy `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` env vars
 - **Fix**: Create or update the workflow file per `specs/epic-3-deployment.md`
 
 ### 4. SQL Migrations
@@ -34,7 +34,7 @@ Verify the project is ready to deploy to Vercel. Run all checks and report pass/
 ```
 ✅ .env.example — all NEXT_PUBLIC_* vars present
 ✅ .gitignore — .env.local is ignored
-❌ CI workflow — missing NEXT_PUBLIC_SUPABASE_ANON_KEY in env
+❌ CI workflow — missing NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY in env
 ✅ SQL migrations — 2 files found
 ✅ Build — success
 

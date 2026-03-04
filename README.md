@@ -40,11 +40,11 @@ Open `.env.local` and fill in your Supabase credentials (see step 3).
 ### 3. Create Supabase Project & Run Migrations
 
 1. Go to [supabase.com](https://supabase.com) → New Project
-2. Copy your **Project URL** and **anon public key** from Project Settings → API
+2. Copy your **Project URL** and **Publishable Key** from Project Settings → API
 3. Paste them into `.env.local`:
    ```
    NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
    ```
 4. In the Supabase dashboard → SQL Editor, run each migration file in order:
    - `supabase/migrations/001_prompts_table.sql`
@@ -80,7 +80,7 @@ git push origin main
 2. Import your GitHub repository
 3. Under **Environment Variables**, add:
    - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 4. Click **Deploy**
 
 ### 7. Verify CI Passes

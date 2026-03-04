@@ -32,11 +32,18 @@ export default function LoginPage() {
     const supabase = createClient();
 
     if (mode === "signup") {
-      const { error } = await supabase.auth.signUp({ email, password });
+      const { data, error } = await supabase.auth.signUp({ email, password });
       if (error) {
         setError(error.message);
       } else {
-        setMessage("Check your email to confirm your account.");
+        // When email confirmation is disabled, Supabase returns a session.
+        // In that case, align signup UX with signin and land on dashboard.
+        if (data.session) {
+          router.push("/dashboard");
+          router.refresh();
+        } else {
+          setMessage("Check your email to confirm your account.");
+        }
       }
     } else {
       const { error } = await supabase.auth.signInWithPassword({
