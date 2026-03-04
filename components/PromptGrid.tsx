@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { PromptCard, type Prompt } from "./PromptCard";
 import { AddPromptDialog } from "./AddPromptDialog";
 import { SearchBar } from "./SearchBar";
 import { BookOpen } from "lucide-react";
+import { createClient } from "@/utils/supabase/client";
 
 interface PromptGridProps {
   initialPrompts: Prompt[];
@@ -13,10 +14,35 @@ interface PromptGridProps {
 export function PromptGrid({ initialPrompts }: PromptGridProps) {
   const [prompts, setPrompts] = useState<Prompt[]>(initialPrompts);
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [searchResults, setSearchResults] = useState<Prompt[] | null>(null);
+  const [isSearching, setIsSearching] = useState(false);
 
-  const filtered = prompts.filter((p) =>
-    p.title.toLowerCase().includes(search.toLowerCase())
-  );
+  // Debounce search input by 300ms
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [search]);
+
+  // Run RPC when debounced search changes
+  useEffect(() => {
+    if (debouncedSearch.trim() === "") {
+      setSearchResults(null);
+      return;
+    }
+
+    const supabase = createClient();
+    setIsSearching(true);
+
+    supabase
+      .rpc("search_prompts", { query: debouncedSearch })
+      .then(({ data }) => {
+        setSearchResults((data as Prompt[]) ?? []);
+      })
+      .then(() => setIsSearching(false), () => setIsSearching(false));
+  }, [debouncedSearch]);
 
   function handleAdd(prompt: Prompt) {
     setPrompts((prev) => [prompt, ...prev]);
@@ -24,7 +50,10 @@ export function PromptGrid({ initialPrompts }: PromptGridProps) {
 
   function handleDelete(id: string) {
     setPrompts((prev) => prev.filter((p) => p.id !== id));
+    setSearchResults((prev) => prev?.filter((p) => p.id !== id) ?? null);
   }
+
+  const displayed = searchResults ?? prompts;
 
   return (
     <div className="space-y-6">
@@ -35,7 +64,7 @@ export function PromptGrid({ initialPrompts }: PromptGridProps) {
         <AddPromptDialog onAdd={handleAdd} />
       </div>
 
-      {filtered.length === 0 ? (
+      {displayed.length === 0 && !isSearching ? (
         <div className="flex flex-col items-center justify-center py-24 text-center space-y-4">
           <div className="rounded-full bg-muted p-4">
             <BookOpen className="h-8 w-8 text-muted-foreground" />
@@ -59,7 +88,7 @@ export function PromptGrid({ initialPrompts }: PromptGridProps) {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filtered.map((prompt) => (
+          {displayed.map((prompt) => (
             <PromptCard
               key={prompt.id}
               prompt={prompt}
