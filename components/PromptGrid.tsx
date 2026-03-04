@@ -14,35 +14,27 @@ interface PromptGridProps {
 export function PromptGrid({ initialPrompts }: PromptGridProps) {
   const [prompts, setPrompts] = useState<Prompt[]>(initialPrompts);
   const [search, setSearch] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [searchResults, setSearchResults] = useState<Prompt[] | null>(null);
   const [isSearching, setIsSearching] = useState(false);
 
-  // Debounce search input by 300ms
   useEffect(() => {
+    const delay = search.trim() === "" ? 0 : 300;
     const timer = setTimeout(() => {
-      setDebouncedSearch(search);
-    }, 300);
+      if (search.trim() === "") {
+        setSearchResults(null);
+        return;
+      }
+      const supabase = createClient();
+      setIsSearching(true);
+      supabase
+        .rpc("search_prompts", { query: search })
+        .then(({ data }) => {
+          setSearchResults((data as Prompt[]) ?? []);
+        })
+        .then(() => setIsSearching(false), () => setIsSearching(false));
+    }, delay);
     return () => clearTimeout(timer);
   }, [search]);
-
-  // Run RPC when debounced search changes
-  useEffect(() => {
-    if (debouncedSearch.trim() === "") {
-      setSearchResults(null);
-      return;
-    }
-
-    const supabase = createClient();
-    setIsSearching(true);
-
-    supabase
-      .rpc("search_prompts", { query: debouncedSearch })
-      .then(({ data }) => {
-        setSearchResults((data as Prompt[]) ?? []);
-      })
-      .then(() => setIsSearching(false), () => setIsSearching(false));
-  }, [debouncedSearch]);
 
   function handleAdd(prompt: Prompt) {
     setPrompts((prev) => [prompt, ...prev]);
