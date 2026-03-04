@@ -24,7 +24,6 @@ export function AddPromptDialog({ onAdd }: AddPromptDialogProps) {
   const [open, setOpen] = useState(false);
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
-  const [tags, setTags] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -39,14 +38,17 @@ export function AddPromptDialog({ onAdd }: AddPromptDialogProps) {
 
     setLoading(true);
     const supabase = createClient();
-    const parsedTags = tags
-      .split(",")
-      .map((t) => t.trim())
-      .filter(Boolean);
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user) {
+      setError("You must be logged in to add a prompt.");
+      setLoading(false);
+      return;
+    }
 
     const { data, error } = await supabase
       .from("prompts")
-      .insert({ title: title.trim(), content: content.trim(), tags: parsedTags })
+      .insert({ user_id: user.id, title: title.trim(), content: content.trim() })
       .select()
       .single();
 
@@ -59,7 +61,6 @@ export function AddPromptDialog({ onAdd }: AddPromptDialogProps) {
     onAdd(data as Prompt);
     setTitle("");
     setContent("");
-    setTags("");
     setOpen(false);
     setLoading(false);
   }
@@ -95,20 +96,6 @@ export function AddPromptDialog({ onAdd }: AddPromptDialogProps) {
               onChange={(e) => setContent(e.target.value)}
               rows={8}
               className="max-h-60 overflow-y-auto resize-none"
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="tags">
-              Tags{" "}
-              <span className="text-muted-foreground font-normal">
-                (comma-separated)
-              </span>
-            </Label>
-            <Input
-              id="tags"
-              placeholder="coding, review, python"
-              value={tags}
-              onChange={(e) => setTags(e.target.value)}
             />
           </div>
           {error && (

@@ -14,13 +14,9 @@ export function PromptGrid({ initialPrompts }: PromptGridProps) {
   const [prompts, setPrompts] = useState<Prompt[]>(initialPrompts);
   const [search, setSearch] = useState("");
 
-  const filtered = prompts.filter((p) => {
-    const q = search.toLowerCase();
-    return (
-      p.title.toLowerCase().includes(q) ||
-      p.tags.some((t) => t.toLowerCase().includes(q))
-    );
-  });
+  const filtered = prompts.filter((p) =>
+    p.title.toLowerCase().includes(search.toLowerCase())
+  );
 
   function handleAdd(prompt: Prompt) {
     setPrompts((prev) => [prompt, ...prev]);

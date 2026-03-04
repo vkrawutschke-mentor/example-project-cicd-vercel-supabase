@@ -27,7 +27,7 @@ export default async function DashboardPage() {
 
   const { data: prompts } = await supabase
     .from("prompts")
-    .select("id, title, content, tags, created_at")
+    .select("id, title, content, created_at")
     .order("created_at", { ascending: false });
 
   return (

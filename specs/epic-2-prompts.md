@@ -12,7 +12,6 @@ The core feature: a personal library of AI prompts. Users can add, search, copy,
 | `user_id` | `uuid` | FK → `auth.users.id` |
 | `title` | `text` | Short label for the prompt |
 | `content` | `text` | The actual prompt text |
-| `tags` | `text[]` | Free-form tags, 1–3 recommended |
 | `created_at` | `timestamptz` | Default `now()` |
 
 ### Row Level Security
@@ -25,7 +24,7 @@ The core feature: a personal library of AI prompts. Users can add, search, copy,
 2. Sees a grid of their prompt cards (or empty state)
 3. Types in search box → cards filter live by title or tag
 4. Clicks "Add Prompt" → shadcn Dialog opens
-5. Fills title, content, tags (comma-separated) → submits
+5. Fills title, content → submits
 6. New card appears in grid
 7. Clicks copy icon → prompt content copied to clipboard
 8. Clicks delete icon → card removed
@@ -43,8 +42,7 @@ The core feature: a personal library of AI prompts. Users can add, search, copy,
 - [ ] Dashboard shows all user prompts in a responsive grid
 - [ ] Empty state shown when user has no prompts
 - [ ] Add Prompt dialog validates required fields (title + content)
-- [ ] Tags parsed from comma-separated string to `text[]`
 - [ ] Copy button copies `content` to clipboard and shows brief feedback
 - [ ] Delete button removes the prompt (with optimistic update or page refresh)
-- [ ] Search filters cards by title or any tag (case-insensitive)
+- [ ] Search filters cards by title (case-insensitive)
 - [ ] Works on mobile (grid collapses to 1 column)

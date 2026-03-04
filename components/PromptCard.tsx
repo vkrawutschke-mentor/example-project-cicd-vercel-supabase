@@ -9,7 +9,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Copy, Check, Trash2 } from "lucide-react";
 
@@ -17,7 +16,6 @@ export interface Prompt {
   id: string;
   title: string;
   content: string;
-  tags: string[];
   created_at: string;
 }
 
@@ -60,15 +58,6 @@ export function PromptCard({ prompt, onDelete }: PromptCardProps) {
         </p>
       </CardContent>
       <CardFooter className="flex flex-col gap-3 pt-3">
-        {prompt.tags.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 w-full">
-            {prompt.tags.map((tag) => (
-              <Badge key={tag} variant="secondary" className="text-xs">
-                {tag}
-              </Badge>
-            ))}
-          </div>
-        )}
         <div className="flex gap-2 w-full">
           <Button
             size="sm"
