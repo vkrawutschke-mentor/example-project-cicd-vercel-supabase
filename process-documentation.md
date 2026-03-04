@@ -82,9 +82,9 @@ Go to [vercel.com](https://vercel.com) and sign up (free tier is sufficient).
 
 ---
 
-### Step 3: Configure Environment Variables
+### Step 3: Configure Environment Variables & Deploy
 
-Before deploying, add the following environment variables under **Environment Variables**:
+During project setup, Vercel shows an **Environment Variables** section before you deploy. Add the following there:
 
 | Name | Value |
 |------|-------|
@@ -93,11 +93,7 @@ Before deploying, add the following environment variables under **Environment Va
 
 Both values are found in your Supabase dashboard under **Project Settings → API**.
 
----
-
-### Step 4: Deploy
-
-Click **Deploy**. Vercel will build and deploy the project automatically.
+Then click **Deploy**. Vercel will build and deploy the project automatically.
 
 Every subsequent push to `main` will trigger a new deployment.
 
