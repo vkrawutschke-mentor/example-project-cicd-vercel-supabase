@@ -72,7 +72,7 @@ export function AddPromptDialog({ onAdd }: AddPromptDialogProps) {
           Add Prompt
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Add a new prompt</DialogTitle>
         </DialogHeader>
@@ -94,7 +94,8 @@ export function AddPromptDialog({ onAdd }: AddPromptDialogProps) {
               placeholder="You are a helpful assistant that..."
               value={content}
               onChange={(e) => setContent(e.target.value)}
-              rows={6}
+              rows={8}
+              className="max-h-60 overflow-y-auto resize-none"
               required
             />
           </div>
