@@ -61,7 +61,7 @@ Open [http://localhost:3000](http://localhost:3000). You'll be redirected to `/l
 - Create an account
 - Add a few prompts
 - Test copy and delete
-- Search by title or tag
+- Search by title
 
 ### 5. Push to GitHub
 
