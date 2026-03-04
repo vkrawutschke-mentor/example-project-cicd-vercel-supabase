@@ -7,6 +7,7 @@
 - **Auth**: `@supabase/ssr` (NOT deprecated `auth-helpers`)
 
 ## Rules
+- **Always add `suppressHydrationWarning` to `<body>` in `app/layout.tsx`** — browser extensions (e.g. ColorZilla) inject attributes like `cz-shortcut-listen="true"` that cause React hydration mismatches
 - **Always use shadcn components from `@/components/ui/`** — never build custom UI primitives
 - **Never modify `.env` or `.env.local`** files
 - **Never create `tailwind.config.ts`** — Tailwind v4 is configured via CSS (`globals.css`), no config file needed
