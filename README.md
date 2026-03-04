@@ -4,6 +4,10 @@ A personal library for saving and copying AI prompts — built with Next.js 15, 
 
 This is a reference project for the **AI SE Bootcamp** deployment exercise. Participants study this repo to understand production deployment patterns, then apply them to their own project.
 
+**Live demo**: [example-project-cicd-vercel-supabas.vercel.app](https://example-project-cicd-vercel-supabas.vercel.app/) &nbsp;|&nbsp; **Repo**: [github.com/vkrawutschke-mentor/example-project-cicd-vercel-supabase](https://github.com/vkrawutschke-mentor/example-project-cicd-vercel-supabase)
+
+![App screenshot](public/screenshot.png)
+
 ---
 
 ## Stack
