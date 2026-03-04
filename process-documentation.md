@@ -66,6 +66,43 @@ This would fail if run through the frontend client (anon or user JWT) due to RLS
 
 ---
 
+## Deploying to Vercel
+
+### Step 1: Create a Vercel Account
+
+Go to [vercel.com](https://vercel.com) and sign up (free tier is sufficient).
+
+---
+
+### Step 2: Create a New Project & Authorize GitHub
+
+1. In the Vercel dashboard, click **Add New → Project**
+2. Click **Continue with GitHub** and authorize Vercel to access your GitHub account
+3. Find and import the `example-project-cicd-vercel-supabase` repository
+
+---
+
+### Step 3: Configure Environment Variables
+
+Before deploying, add the following environment variables under **Environment Variables**:
+
+| Name | Value |
+|------|-------|
+| `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Your Supabase publishable key |
+
+Both values are found in your Supabase dashboard under **Project Settings → API**.
+
+---
+
+### Step 4: Deploy
+
+Click **Deploy**. Vercel will build and deploy the project automatically.
+
+Every subsequent push to `main` will trigger a new deployment.
+
+---
+
 ### What Does NOT Work
 
 - `npx supabase db execute --file <path>` — this flag does not exist in the CLI version used (`2.76.16`)
